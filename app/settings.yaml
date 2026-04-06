@@ -1,0 +1,32 @@
+app:
+  nome: "NXS Platform"
+  versao: "0.1.0"
+  ambiente: "dev"
+  idioma_padrao: "pt"
+  idiomas_ativos:
+    - pt
+    - en
+    - ja
+
+ai:
+  habilitado: true
+  modo: "assistido"
+  confidence_threshold: 0.80
+
+modulos:
+  admin: true
+  crm: true
+  atendimento: true
+
+integracoes:
+  gmail:
+    enabled: true
+    mode: mock
+    query: "newer_than:7d"
+  google_sheets:
+    enabled: true
+    mode: mock
+    worksheet: "Atendimento"
+
+armazenamento:
+  base_dir: "artifacts"

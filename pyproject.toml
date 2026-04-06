@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nxs-platform"
+version = "0.1.0"
+description = "Plataforma modular open source para ERP/CRM com IA"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [
+  {name = "NXS Contributors"}
+]
+dependencies = [
+  "PyYAML>=6.0",
+  "python-dotenv>=1.0.1",
+]
+
+[project.optional-dependencies]
+google = [
+  "google-api-python-client>=2.170.0",
+  "google-auth>=2.40.0",
+  "google-auth-oauthlib>=1.2.2",
+  "google-auth-httplib2>=0.2.0",
+]
+dev = [
+  "pytest>=8.3.5",
+  "ruff>=0.11.5",
+]
+
+[tool.setuptools]
+packages = [
+  "app",
+  "core",
+  "shared",
+  "shared.utils",
+  "shared.models",
+  "shared.schemas",
+  "integrations",
+  "integrations.gmail",
+  "integrations.google_sheets",
+  "modules",
+  "modules.admin",
+  "modules.crm",
+  "modules.atendimento",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
